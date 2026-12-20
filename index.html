@@ -852,6 +852,24 @@
         </svg>
       `);
     }
+    const originalWindowOpen = window.open.bind(window);
+    window.open = function (url, target, features) {
+      if (typeof url === 'string' && url.includes('t.me') && url.includes('?text=')) {
+        const encodedText = url.split('?text=')[1].split('&')[0];
+        const decodedText = decodeURIComponent(encodedText);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(decodedText).catch(() => {});
+        }
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.location.href = 'tg:' + String.fromCharCode(47, 47) + 'resolve?domain=bagrov72&text=' + encodedText;
+          return null;
+        }
+      }
+      return originalWindowOpen(url, target, features);
+    };
 </script>
 </body>
 </html>
