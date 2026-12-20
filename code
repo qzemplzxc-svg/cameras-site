@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Установка видеонаблюдения — Обычные и VIP камеры</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      color: #1f2937;
+      background-color: #f3f4f6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      background-color: #1f2937;
+      color: #ffffff;
+      padding: 48px 0;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: #d1d5db;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .card.vip {
+      border: 2px solid #2563eb;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .card.vip .badge {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    form {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 560px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #065f46;
+    }
+
+    footer {
+      background-color: #111827;
+      color: #9ca3af;
+      padding: 20px 0;
+      font-size: 14px;
+      margin-top: 24px;
+    }
+      .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      background-color: #4b5563;
+    }
+
+    .btn-secondary:hover {
+      background-color: #374151;
+    }
+
+    .back-btn {
+      margin-bottom: 16px;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    footer {
+      margin-top: auto;
+    }
+    #tariffs .card:not(.vip),
+    #view-regular .card {
+      border: 2px solid #2563eb !important;
+    }
+
+    #tariffs .card:not(.vip) .badge,
+    #view-regular .card .badge {
+      background-color: #dbeafe !important;
+      color: #1d4ed8 !important;
+    }
+
+    .card.vip,
+    #view-vip .card.vip {
+      border: 2px solid #d4af37 !important;
+    }
+
+    .card.vip .badge,
+    #view-vip .card.vip .badge {
+      background-color: #fef3c7 !important;
+      color: #92400e !important;
+    }
+    #view-home .hero {
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .liquid-glass-edge {
+      position: relative;
+      height: 110px;
+      margin-top: -42px;
+      margin-bottom: -48px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+      background: linear-gradient(
+        180deg,
+        rgba(31, 41, 55, 0.52) 0%,
+        rgba(226, 232, 240, 0.48) 46%,
+        rgba(243, 244, 246, 0.18) 78%,
+        rgba(243, 244, 246, 0) 100%
+      );
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .liquid-glass-edge::before {
+      content: "";
+      position: absolute;
+      inset: -24px -10% 8px;
+      background:
+        radial-gradient(ellipse 28% 70% at 18% 45%, rgba(255, 255, 255, 0.58), transparent 72%),
+        radial-gradient(ellipse 32% 65% at 52% 38%, rgba(147, 197, 253, 0.42), transparent 74%),
+        radial-gradient(ellipse 26% 72% at 84% 48%, rgba(255, 255, 255, 0.52), transparent 70%);
+      filter: blur(14px);
+      animation: liquidGlassFlow 9s ease-in-out infinite alternate;
+    }
+
+    .liquid-glass-edge::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 41px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.65),
+        rgba(191, 219, 254, 0.55),
+        rgba(255, 255, 255, 0.08)
+      );
+    }
+
+    @keyframes liquidGlassFlow {
+      0% {
+        transform: translateX(-3%) scaleY(1);
+      }
+      100% {
+        transform: translateX(3%) scaleY(1.12);
+      }
+    }
+
+    #view-home #tariffs {
+      position: relative;
+      z-index: 4;
+    }
+    #view-home .hero {
+      padding-bottom: 64px;
+    }
+
+    .liquid-glass-edge {
+      height: 118px;
+      margin-top: -54px;
+      margin-bottom: -44px;
+      background: transparent;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .liquid-glass-edge::after {
+      display: none;
+    }
+
+    .liquid-wave-svg {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .btn:not(.btn-secondary) {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: #f8fafc;
+      font-weight: 600;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background:
+        radial-gradient(ellipse 90% 60% at 25% 15%, rgba(255, 255, 255, 0.42), transparent 62%),
+        linear-gradient(135deg, rgba(59, 130, 246, 0.78) 0%, rgba(37, 99, 235, 0.68) 52%, rgba(29, 78, 216, 0.82) 100%);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 6px rgba(15, 23, 42, 0.28),
+        0 8px 20px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn:not(.btn-secondary)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.48) 44%,
+        rgba(191, 219, 254, 0.28) 56%,
+        transparent 80%
+      );
+      transform: translateX(-115%);
+      transition: transform 0.65s ease;
+    }
+
+    .btn:not(.btn-secondary):hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 8px rgba(15, 23, 42, 0.24),
+        0 12px 26px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn:not(.btn-secondary):hover::before {
+      transform: translateX(115%);
+    }
+
+    .btn:not(.btn-secondary):active {
+      transform: translateY(1px) scale(0.99);
+    }
+    #tariffs .card,
+    #view-regular .card,
+    #view-vip .card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 18px;
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #tariffs .card:not(.vip),
+    #view-regular .card {
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(255, 255, 255, 0.92), transparent 65%),
+        radial-gradient(ellipse 70% 60% at 95% 100%, rgba(147, 197, 253, 0.34), transparent 70%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(219, 234, 254, 0.56) 100%) !important;
+      border: 2px solid rgba(37, 99, 235, 0.72) !important;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 12px rgba(37, 99, 235, 0.14),
+        0 14px 32px rgba(37, 99, 235, 0.14);
+    }
+
+    .card.vip,
+    #view-vip .card.vip {
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(255, 255, 255, 0.94), transparent 65%),
+        radial-gradient(ellipse 72% 60% at 95% 100%, rgba(251, 191, 36, 0.32), transparent 70%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(254, 243, 199, 0.58) 100%) !important;
+      border: 2px solid rgba(212, 175, 55, 0.85) !important;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.96),
+        inset 0 -3px 12px rgba(212, 175, 55, 0.18),
+        0 14px 32px rgba(212, 175, 55, 0.18);
+    }
+
+    #tariffs .card::before,
+    #view-regular .card::before,
+    #view-vip .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        120deg,
+        transparent 16%,
+        rgba(255, 255, 255, 0.55) 42%,
+        rgba(255, 255, 255, 0.12) 56%,
+        transparent 78%
+      );
+      transform: translateX(-110%);
+      transition: transform 0.75s ease;
+    }
+
+    #tariffs .card:hover,
+    #view-regular .card:hover,
+    #view-vip .card:hover {
+      transform: translateY(-2px);
+    }
+
+    #tariffs .card:hover::before,
+    #view-regular .card:hover::before,
+    #view-vip .card:hover::before {
+      transform: translateX(110%);
+    }
+    .btn:not(.btn-secondary) {
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background:
+        radial-gradient(ellipse 90% 58% at 25% 15%, rgba(255, 255, 255, 0.45), transparent 64%),
+        linear-gradient(135deg, rgba(125, 179, 224, 0.82) 0%, rgba(91, 152, 206, 0.76) 52%, rgba(71, 129, 184, 0.86) 100%);
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 7px rgba(30, 58, 95, 0.28),
+        0 8px 20px rgba(71, 129, 184, 0.28);
+    }
+
+    .btn:not(.btn-secondary):hover {
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 8px rgba(30, 58, 95, 0.24),
+        0 12px 24px rgba(71, 129, 184, 0.36);
+    }
+    .hover-cam {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 96px;
+      height: 64px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px) scale(0.86) rotate(-6deg);
+      transition: opacity 0.28s ease, transform 0.34s ease;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.2));
+    }
+
+    #tariffs .card:hover .hover-cam {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
+
+    @media (max-width: 600px) {
+      .hover-cam {
+        width: 74px;
+        height: 50px;
+        top: 12px;
+        right: 12px;
+      }
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <strong>CAM PRO — Монтаж камер</strong>
+      <nav>
+                <a href="#" data-open="view-regular">Обычные</a>
+        <a href="#" data-open="view-vip">VIP</a>
+        <a href="#" data-open="view-steps">Как работаем</a>
+        <a href="#" data-open="view-contact">Связаться</a>
+    </div>
+  </header>
+
+  <main>
+        <div id="view-home" class="view active">
+      <section class="hero">
+        <div class="container">
+          <h1>Установка камер видеонаблюдения под ключ</h1>
+          <p>Подбор, монтаж и настройка просмотра с телефона для дома, двора, офиса и склада. Два варианта оборудования: обычные и VIP-качества.</p>
+          <button class="btn" type="button" data-open="view-contact">Оставить заявку</button>
+        </div>
+      </section>
+            <div class="liquid-glass-edge" aria-hidden="true">
+        <svg class="liquid-wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="glassMist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.62" />
+              <stop offset="55%" stop-color="#f3f4f6" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#f3f4f6" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="glassRim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+              <stop offset="35%" stop-color="#ffffff" stop-opacity="0.78" />
+              <stop offset="68%" stop-color="#bfdbfe" stop-opacity="0.68" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L1440,0 L1440,46 C1260,82 1080,14 900,52 C720,90 540,18 360,54 C180,90 90,34 0,48 Z" fill="#1f2937" />
+          <path d="M0,48 C90,34 180,90 360,54 C540,18 720,90 900,52 C1080,14 1260,82 1440,46 L1440,120 L0,120 Z" fill="url(#glassMist)" />
+          <path d="M0,48 C90,34 180,90 360,54 C540,18 720,90 900,52 C1080,14 1260,82 1440,46" fill="none" stroke="url(#glassRim)" stroke-width="2" />
+        </svg>
+      </div>
+
+
+      <section id="tariffs">
+        <div class="container">
+          <h2>Варианты камер</h2>
+          <div class="grid">
+            <article class="card">
+              <span class="badge">Стандарт</span>
+              <h3>Обычные камеры</h3>
+              <p>Базовый вариант для квартиры, подъезда, гаража или небольшого магазина.</p>
+              <p class="price">от 0 000 ₽ за комплект</p>
+              <ul>
+                <li>Разрешение Full HD (1080p)</li>
+                <li>Обычная инфракрасная ночная подсветка</li>
+                <li>Запись на карту памяти или видеорегистратор</li>
+                <li>Просмотр онлайн через приложение на телефоне</li>
+              </ul>
+              <button class="btn" type="button" data-open="view-regular">Выбрать обычные</button>
+            </article>
+
+            <article class="card vip">
+              <span class="badge">VIP</span>
+              <h3>Камеры VIP-качества</h3>
+              <p>Максимальная детализация для частного дома, парковки, бизнеса и больших участков.</p>
+              <p class="price">от 0 000 ₽ за комплект</p>
+              <ul>
+                <li>Высокое разрешение 4K (Ultra HD)</li>
+                <li>Цветная ночная съёмка при слабом свете</li>
+                <li>Умное распознавание людей и автомобилей</li>
+                <li>Защита корпуса от дождя, пыли и мороза</li>
+                <li>Встроенный микрофон и резервное хранение</li>
+              </ul>
+              <button class="btn" type="button" data-open="view-vip">Выбрать VIP</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="view-regular" class="view">
+      <div class="container">
+        <button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>
+        <article class="card">
+          <span class="badge">Стандарт</span>
+          <h2>Обычные камеры</h2>
+          <p>Базовый вариант для квартиры, подъезда, гаража или небольшого магазина.</p>
+          <p class="price">от 0 000 ₽ за комплект</p>
+          <ul>
+            <li>Разрешение Full HD (1080p)</li>
+            <li>Обычная инфракрасная ночная подсветка</li>
+            <li>Запись на карту памяти или видеорегистратор</li>
+            <li>Просмотр онлайн через приложение на телефоне</li>
+          </ul>
+          <button class="btn" type="button" data-open="view-contact" data-preset="Обычные камеры">Связаться по обычным</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-vip" class="view">
+      <div class="container">
+        <button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>
+        <article class="card vip">
+          <span class="badge">VIP</span>
+          <h2>Камеры VIP-качества</h2>
+          <p>Максимальная детализация для частного дома, парковки, бизнеса и больших участков.</p>
+          <p class="price">от 0 000 ₽ за комплект</p>
+          <ul>
+            <li>Высокое разрешение 4K (Ultra HD)</li>
+            <li>Цветная ночная съёмка при слабом свете</li>
+            <li>Умное распознавание людей и автомобилей</li>
+            <li>Защита корпуса от дождя, пыли и мороза</li>
+            <li>Встроенный микрофон и резервное хранение</li>
+          </ul>
+          <button class="btn" type="button" data-open="view-contact" data-preset="VIP камеры">Связаться по VIP</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-steps" class="view">
+      <div class="container">
+        <button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>
+        <h2>Как проходит установка</h2>
+        <div class="grid">
+          <div class="card">
+            <strong>1. Заявка</strong>
+            <p>Вы оставляете контакт и пишете, сколько примерно камер нужно.</p>
+          </div>
+          <div class="card">
+            <strong>2. Подбор и смета</strong>
+            <p>Мастер предлагает обычный или VIP-комплект и называет цену.</p>
+          </div>
+          <div class="card">
+            <strong>3. Монтаж и настройка</strong>
+            <p>Установка камер, прокладка кабеля и подключение к телефону.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="container">
+        <button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>
+        <h2>Связаться с мастером</h2>
+                <p style="margin-bottom: 16px;">Обязательно в поле "Комментарий" укажите количество камер и место установки</p>
+
+        <form id="orderForm">
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Например, Алексей" required>
+          </div>
+
+          <div class="field">
+                        <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="text" placeholder="+7 900 000-00-00" required>
+          </div>
+
+          <div class="field">
+            <label for="cameraType">Тип камер</label>
+            <select id="cameraType" name="cameraType">
+              <option value="Обычные камеры">Обычные камеры</option>
+              <option value="VIP камеры">VIP камеры</option>
+              <option value="Нужна консультация">Пока не знаю, нужна консультация</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="comment">Комментарий</label>
+                        <textarea id="comment" name="comment" rows="3" placeholder="Где нужно поставить и сколько примерно камер" required></textarea>
+
+          </div>
+
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="status" id="formStatus"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Название компании / Имя мастера. Все тексты и цены — черновик.</p>
+    </div>
+  </footer>
+
+  <script>
+    const select = document.getElementById('cameraType');
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        select.value = btn.getAttribute('data-preset');
+      });
+    });
+
+    const form = document.getElementById('orderForm');
+    const statusText = document.getElementById('formStatus');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      statusText.textContent = 'Заявка сохранена локально (черновик: позже сюда подключается отправка в Telegram или на почту).';
+      form.reset();
+    });
+      const views = document.querySelectorAll('.view');
+    document.querySelectorAll('[data-open]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        const targetId = el.getAttribute('data-open');
+        views.forEach((view) => view.classList.remove('active'));
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo(0, 0);
+      });
+    });
+    const textReplacements = [
+      ['Обычные камеры', 'Камеры Стандарт'],
+      ['Выбрать обычные', 'Выбрать Стандарт'],
+      ['Связаться по обычным', 'Связаться по тарифу Стандарт'],
+      ['обычные и VIP-качества', 'Стандарт и VIP-качества']
+    ];
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) {
+        continue;
+      }
+      let value = node.nodeValue;
+      textReplacements.forEach(([from, to]) => {
+        value = value.replaceAll(from, to);
+      });
+      if (value.trim() === 'Обычные') {
+        value = value.replace('Обычные', 'Стандарт');
+      }
+      node.nodeValue = value;
+    }
+
+    document.querySelectorAll('option[value="Обычные камеры"]').forEach((opt) => {
+      opt.value = 'Камеры Стандарт';
+    });
+    document.querySelectorAll('[data-preset="Обычные камеры"]').forEach((el) => {
+      el.setAttribute('data-preset', 'Камеры Стандарт');
+    });
+    const TELEGRAM_USERNAME = 'Bagrov7';
+    const orderForm = document.getElementById('orderForm');
+    const orderStatus = document.getElementById('formStatus');
+
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const cameraType = document.getElementById('cameraType').value;
+      const comment = document.getElementById('comment').value.trim() || 'Без комментария';
+
+           if (cameraType === 'Нужна консультация' || document.getElementById('cameraType').selectedOptions[0].textContent.includes('консультация')) {
+        const consultUrl = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=' + encodeURIComponent('Консультация');
+        window.open(consultUrl, '_blank', 'noopener');
+        return;
+      }
+ const message = [
+        'Новая заявка на установку камер:',
+        `Имя: ${name}`,
+        `Контакт: ${phone}`,
+        `Тариф: ${cameraType}`,
+        `Комментарий: ${comment}`
+      ].join('\n');
+
+            const tgUrl = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=' + encodeURIComponent(message);
+
+
+
+      window.open(tgUrl, '_blank', 'noopener');
+     
+      orderForm.reset();
+    }, true);
+    const camSelect = document.getElementById('cameraType');
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const commentInput = document.getElementById('comment');
+    const submitBtn = document.querySelector('#orderForm button[type="submit"]');
+    const contactHint = document.querySelector('#view-contact > .container > p');
+
+    const extraFields = [nameInput, phoneInput, commentInput]
+      .filter(Boolean)
+      .map((el) => el.closest('.field'));
+
+    function syncConsultMode() {
+      const isConsult = camSelect.value === 'Нужна консультация';
+
+      extraFields.forEach((field) => {
+        if (field) {
+          field.style.display = isConsult ? 'none' : '';
+        }
+      });
+
+      [nameInput, phoneInput, commentInput].forEach((input) => {
+        if (input) {
+          input.required = !isConsult;
+        }
+      });
+
+      if (contactHint) {
+        contactHint.style.display = isConsult ? 'none' : '';
+      }
+
+      if (submitBtn) {
+        submitBtn.textContent = isConsult ? 'Создать заявку' : 'Отправить заявку';
+      }
+    }
+
+    camSelect.addEventListener('change', syncConsultMode);
+    document.querySelectorAll('[data-preset], [data-open="view-contact"]').forEach((el) => {
+      el.addEventListener('click', () => setTimeout(syncConsultMode, 0));
+    });
+    syncConsultMode();
+
+    document.getElementById('orderForm').addEventListener('submit', (event) => {
+      if (camSelect.value !== 'Нужна консультация') {
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const text = 'Здравствуйте! Пока не определился с типом камер, нужна консультация.';
+      const url = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener');
+    }, true);
+    const stdCard = document.querySelector('#tariffs .card:not(.vip)');
+    const vipCard = document.querySelector('#tariffs .card.vip');
+
+    if (stdCard && !stdCard.querySelector('.hover-cam')) {
+      stdCard.insertAdjacentHTML('beforeend', `
+        <svg class="hover-cam" viewBox="0 0 120 80" aria-hidden="true">
+          <rect x="28" y="58" width="64" height="10" rx="5" fill="#1d4ed8"/>
+          <path d="M34 58 A26 26 0 0 1 86 58 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+          <circle cx="60" cy="45" r="11" fill="#1e293b"/>
+          <circle cx="60" cy="45" r="5.5" fill="#60a5fa"/>
+          <circle cx="62" cy="43" r="1.8" fill="#ffffff"/>
+        </svg>
+      `);
+    }
+
+    if (vipCard && !vipCard.querySelector('.hover-cam')) {
+      vipCard.insertAdjacentHTML('beforeend', `
+        <svg class="hover-cam" viewBox="0 0 120 80" aria-hidden="true">
+          <rect x="86" y="34" width="22" height="8" rx="3" fill="#92400e"/>
+          <rect x="104" y="24" width="7" height="28" rx="3" fill="#b45309"/>
+          <path d="M16 24 L84 20 L88 52 L22 50 Z" fill="#1f2937" stroke="#d4af37" stroke-width="3"/>
+          <path d="M12 22 L88 16 L84 23 L16 27 Z" fill="#f59e0b"/>
+          <circle cx="24" cy="37" r="11" fill="#0f172a" stroke="#d4af37" stroke-width="2.5"/>
+          <circle cx="24" cy="37" r="5" fill="#fbbf24"/>
+          <circle cx="26" cy="35" r="1.8" fill="#ffffff"/>
+        </svg>
+      `);
+    }
+</script>
+</body>
+</html>
