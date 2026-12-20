@@ -497,6 +497,32 @@
         right: 12px;
       }
     }
+    .messenger-picker {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #d1d5db;
+    }
+
+    .messenger-picker.active {
+      display: block;
+    }
+
+    .messenger-picker p {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .messenger-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.88), rgba(131, 58, 180, 0.88)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    }
 </style>
 </head>
 <body>
@@ -852,9 +878,26 @@
         </svg>
       `);
     }
-        const tgBase = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=';
+            const IG_USERNAME = 'vzzlf';
+    const orderFormEl = document.getElementById('orderForm');
+    const tgBase = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=';
+    const igBase = 'https:' + String.fromCharCode(47, 47) + 'ig.me' + String.fromCharCode(47) + 'm' + String.fromCharCode(47);
 
-    document.getElementById('orderForm').addEventListener('submit', (event) => {
+    orderFormEl.insertAdjacentHTML('beforeend', `
+      <div id="messengerPicker" class="messenger-picker">
+        <p>Выберите, куда перейти (текст заявки уже скопирован):</p>
+        <div class="messenger-buttons">
+          <a id="sendToTg" class="btn" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a id="sendToIg" class="btn btn-instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    `);
+
+    const picker = document.getElementById('messengerPicker');
+    const tgLink = document.getElementById('sendToTg');
+    const igLink = document.getElementById('sendToIg');
+
+    orderFormEl.addEventListener('submit', (event) => {
       event.preventDefault();
       event.stopImmediatePropagation();
 
@@ -876,13 +919,11 @@
         navigator.clipboard.writeText(message).catch(() => {});
       }
 
-      const statusEl = document.getElementById('formStatus');
-      if (statusEl) {
-        statusEl.textContent = 'Текст заявки скопирован — если поле в Telegram окажется пустым, просто вставьте его.';
-      }
-
-      window.location.href = tgBase + encodeURIComponent(message);
+      tgLink.href = tgBase + encodeURIComponent(message);
+      igLink.href = igBase + IG_USERNAME;
+      picker.classList.add('active');
     }, true);
+
 
 </script>
 </body>
