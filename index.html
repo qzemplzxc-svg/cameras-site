@@ -897,7 +897,10 @@
     const tgLink = document.getElementById('sendToTg');
     const igLink = document.getElementById('sendToIg');
 
-    orderFormEl.addEventListener('submit', (event) => {
+        window.addEventListener('submit', (event) => {
+      if (event.target !== orderFormEl) {
+        return;
+      }
       event.preventDefault();
       event.stopImmediatePropagation();
 
