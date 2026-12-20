@@ -852,24 +852,38 @@
         </svg>
       `);
     }
-    const originalWindowOpen = window.open.bind(window);
-    window.open = function (url, target, features) {
-      if (typeof url === 'string' && url.includes('t.me') && url.includes('?text=')) {
-        const encodedText = url.split('?text=')[1].split('&')[0];
-        const decodedText = decodeURIComponent(encodedText);
+        const tgBase = 'https:' + String.fromCharCode(47, 47) + 't.me' + String.fromCharCode(47) + 'bagrov72?text=';
 
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(decodedText).catch(() => {});
-        }
+    document.getElementById('orderForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
 
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile) {
-          window.location.href = 'tg:' + String.fromCharCode(47, 47) + 'resolve?domain=bagrov72&text=' + encodedText;
-          return null;
-        }
+      const camEl = document.getElementById('cameraType');
+      const selectedText = camEl.selectedOptions[0].textContent;
+      const isConsult = camEl.value === 'Нужна консультация' || selectedText.includes('консультация');
+
+      const message = isConsult
+        ? 'Консультация'
+        : [
+            'Новая заявка на установку камер:',
+            'Имя: ' + document.getElementById('name').value.trim(),
+            'Телефон: ' + document.getElementById('phone').value.trim(),
+            'Тариф: ' + camEl.value,
+            'Комментарий: ' + (document.getElementById('comment').value.trim() || 'Без комментария')
+          ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).catch(() => {});
       }
-      return originalWindowOpen(url, target, features);
-    };
+
+      const statusEl = document.getElementById('formStatus');
+      if (statusEl) {
+        statusEl.textContent = 'Текст заявки скопирован — если поле в Telegram окажется пустым, просто вставьте его.';
+      }
+
+      window.location.href = tgBase + encodeURIComponent(message);
+    }, true);
+
 </script>
 </body>
 </html>
