@@ -637,6 +637,33 @@
     #tariffs .card .btn {
       margin-top: auto;
     }
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 14px;
+      background: rgba(17, 24, 39, 0.9);
+      color: #f3f4f6;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+    }
+
+    .cookie-banner.active {
+      display: flex;
+    }
 </style>
 </head>
 <body>
@@ -1049,6 +1076,48 @@
       el.addEventListener('click', () => setTimeout(syncVipTheme, 0));
     });
     syncVipTheme();
+    function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/; SameSite=Lax';
+    }
+
+    function getCookie(name) {
+      const prefix = name + '=';
+      const found = document.cookie.split('; ').find((item) => item.startsWith(prefix));
+      return found ? decodeURIComponent(found.slice(prefix.length)) : null;
+    }
+
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="cookieBanner" class="cookie-banner">
+        <span>Сайт использует технические cookie для запоминания выбранного тарифа и настроек.</span>
+        <button id="cookieAccept" class="btn" type="button">Понятно</button>
+      </div>
+    `);
+
+    const cookieBanner = document.getElementById('cookieBanner');
+    if (!getCookie('cookie_ok')) {
+      cookieBanner.classList.add('active');
+    }
+
+    document.getElementById('cookieAccept').addEventListener('click', () => {
+      setCookie('cookie_ok', '1', 180);
+      cookieBanner.classList.remove('active');
+    });
+
+    const tariffSelect = document.getElementById('cameraType');
+    const savedTariff = getCookie('selected_tariff');
+    if (tariffSelect && savedTariff) {
+      tariffSelect.value = savedTariff;
+      tariffSelect.dispatchEvent(new Event('change'));
+    }
+
+    if (tariffSelect) {
+      tariffSelect.addEventListener('change', () => {
+        if (getCookie('cookie_ok')) {
+          setCookie('selected_tariff', tariffSelect.value, 30);
+        }
+      });
+    }
 </script>
 </body>
 </html>
