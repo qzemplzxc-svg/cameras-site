@@ -544,6 +544,40 @@
     .messenger-picker p {
       color: #6b7280;
     }
+    #view-home .hero {
+      padding-bottom: 56px;
+    }
+
+    .liquid-glass-edge {
+      margin-top: -2px !important;
+    }
+
+    @media (max-width: 600px) {
+      header nav {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      header nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0 !important;
+        padding: 10px 8px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.25;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .liquid-glass-edge {
+        margin-top: -2px !important;
+      }
+    }
 </style>
 </head>
 <body>
