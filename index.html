@@ -523,6 +523,24 @@
       background: linear-gradient(135deg, rgba(225, 48, 108, 0.88), rgba(131, 58, 180, 0.88)) !important;
       border: 1px solid rgba(255, 255, 255, 0.55) !important;
     }
+    #orderForm {
+      border-radius: 16px;
+      border: 1.5px solid rgba(91, 152, 206, 0.72);
+      box-shadow:
+        0 0 18px rgba(91, 152, 206, 0.34),
+        0 0 42px rgba(125, 179, 224, 0.2),
+        inset 0 0 12px rgba(125, 179, 224, 0.12);
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    #orderForm:hover,
+    #orderForm:focus-within {
+      border-color: rgba(71, 129, 184, 0.92);
+      box-shadow:
+        0 0 24px rgba(91, 152, 206, 0.48),
+        0 0 54px rgba(125, 179, 224, 0.28),
+        inset 0 0 14px rgba(125, 179, 224, 0.16);
+    }
 </style>
 </head>
 <body>
@@ -532,7 +550,7 @@
       <nav>
                 <a href="#" data-open="view-regular">Обычные</a>
         <a href="#" data-open="view-vip">VIP</a>
-        <a href="#" data-open="view-steps">Как работаем</a>
+                <a href="#" data-open="view-steps">Фото готовых работ</a>
         <a href="#" data-open="view-contact">Связаться</a>
     </div>
   </header>
@@ -644,22 +662,12 @@
       </div>
     </section>
 
-    <section id="view-steps" class="view">
+       <section id="view-steps" class="view">
       <div class="container">
         <button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>
-        <h2>Как проходит установка</h2>
-        <div class="grid">
-          <div class="card">
-            <strong>1. Заявка</strong>
-            <p>Вы оставляете контакт и пишете, сколько примерно камер нужно.</p>
-          </div>
-          <div class="card">
-            <strong>2. Подбор и смета</strong>
-            <p>Мастер предлагает обычный или VIP-комплект и называет цену.</p>
-          </div>
-          <div class="card">
-            <strong>3. Монтаж и настройка</strong>
-            <p>Установка камер, прокладка кабеля и подключение к телефону.</p>
+      </div>
+    </section>
+
           </div>
         </div>
       </div>
