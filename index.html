@@ -806,6 +806,28 @@
       line-height: 1;
       cursor: pointer;
     }
+    .work-caption {
+      display: none !important;
+    }
+
+    @media (min-width: 768px) {
+      #view-steps .container {
+        max-width: 1400px;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 24px;
+      }
+
+      .work-card {
+        padding: 14px;
+      }
+
+      .work-card img {
+        height: 330px;
+      }
+    }
 </style>
 </head>
 <body>
