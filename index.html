@@ -766,6 +766,46 @@
       font-size: 22px;
       cursor: pointer;
     }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(5, 8, 17, 0.94);
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      width: auto;
+      height: auto;
+      max-width: 96vw;
+      max-height: 94vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 10000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
 </style>
 </head>
 <body>
@@ -1281,6 +1321,42 @@
       if (e.target === lightbox) {
         lightbox.classList.remove('active');
       }
+    });
+    let lb = document.getElementById('photoLightbox');
+    if (!lb) {
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="photoLightbox" class="lightbox" aria-hidden="true">
+          <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+          <img id="lightboxImg" src="" alt="Фото работы">
+        </div>
+      `);
+      lb = document.getElementById('photoLightbox');
+    }
+
+    const lbImg = document.getElementById('lightboxImg');
+    const lbClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.work-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.src;
+        lb.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('active')) closeLightbox();
     });
 </script>
 </body>
