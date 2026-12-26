@@ -1380,6 +1380,20 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && lb.classList.contains('active')) closeLightbox();
     });
+    const worksContainer = document.querySelector('#view-steps .container');
+    if (worksContainer && !worksContainer.querySelector('[data-open="view-home"]')) {
+      worksContainer.insertAdjacentHTML(
+        'afterbegin',
+        '<button class="btn btn-secondary back-btn" type="button" data-open="view-home">← На главную</button>'
+      );
+      const addedBackBtn = worksContainer.querySelector('[data-open="view-home"]');
+      addedBackBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.getElementById('view-home').classList.add('active');
+        window.scrollTo(0, 0);
+      });
+    }
 </script>
 </body>
 </html>
