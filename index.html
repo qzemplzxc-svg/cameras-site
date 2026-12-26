@@ -1394,6 +1394,16 @@
         window.scrollTo(0, 0);
       });
     }
+    const brandLogo = document.querySelector('header .header-inner strong');
+    if (brandLogo) {
+      brandLogo.style.cursor = 'pointer';
+      brandLogo.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.getElementById('view-home').classList.add('active');
+        window.scrollTo(0, 0);
+      });
+    }
 </script>
 </body>
 </html>
